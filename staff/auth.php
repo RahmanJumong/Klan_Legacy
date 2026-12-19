@@ -6,7 +6,7 @@ function f($id,$act,$label,$extra='',$cls=''){ return '<form method="post"><inpu
 function items(array $ids){ global $pdo; $r=[]; if($ids) foreach ($pdo->query('SELECT * FROM order_items WHERE order_id IN ('.implode(',',array_map('intval',$ids)).')') as $i) $r[$i['order_id']][]=$i; return $r; }
 function lines($l){ $h='<ul>'; foreach ($l??[] as $i) $h.='<li>'.$i['qty'].' × '.e($i['name']).($i['details']?' ('.e($i['details']).')':'').'</li>'; return $h.'</ul>'; }
 function top($t,$watch=''){ global $me;
-    $nav=['owner'=>['orders'=>'Orders','../order.php'=>'Phone order','../admin_dashboard.php'=>'Bookings','menu'=>'Menu','settings'=>'Settings'],
+    $nav=['owner'=>['orders'=>'Orders','../order.php'=>'Phone order','../admin_dashboard.php'=>'Bookings','menu'=>'Menu','report'=>'End of day','settings'=>'Settings'],
           'cashier'=>['orders'=>'Orders','../order.php'=>'Phone order','../admin_dashboard.php'=>'Bookings'],'kitchen'=>['kitchen'=>'Kitchen'],'rider'=>['rider'=>'My deliveries']][$me['role']];
     echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'.e($t).' | Klan Legacy staff</title><link rel="stylesheet" href="../assets/css/site.css"><link rel="stylesheet" href="../assets/css/staff.css"></head><body data-watch="'.e($watch).'"><header class="top"><span class="brand">Staff: '.e($me['name']).'</span><nav>';
     foreach ($nav as $h=>$l) echo '<a href="'.(str_contains($h,'.')?$h:"$h.php").'">'.$l.'</a>';
