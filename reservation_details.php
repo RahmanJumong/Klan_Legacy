@@ -1,4 +1,3 @@
-
 <?php
 
 session_set_cookie_params([
@@ -25,7 +24,8 @@ if (empty($_SESSION["csrf_token"])) {
 }
 
 // Escape displayed information.
-function e($value) {
+function e($value)
+{
     return htmlspecialchars((string)$value, ENT_QUOTES, "UTF-8");
 }
 
@@ -130,7 +130,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         $_SESSION["flash_message"] = "Reservation updated successfully.";
         $_SESSION["flash_type"] = "success";
-
     } catch (PDOException $e) {
 
         error_log("Reservation update error: " . $e->getMessage());
@@ -161,6 +160,7 @@ if (!$reservation) {
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -194,7 +194,7 @@ if (!$reservation) {
             background: white;
             padding: 35px;
             border-radius: 12px;
-            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
         }
 
         .details-header {
@@ -276,351 +276,351 @@ if (!$reservation) {
 
         /* Reservation management buttons */
 
-.management-form {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-}
+        .management-form {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
 
-.management-form button {
-    padding: 11px 18px;
-    border: none;
-    border-radius: 6px;
-    color: white;
-    font-weight: bold;
-    cursor: pointer;
-}
+        .management-form button {
+            padding: 11px 18px;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
 
-.confirm-button {
-    background: #174B36;
-}
+        .confirm-button {
+            background: #174B36;
+        }
 
-.confirm-button:hover {
-    background: #103525;
-}
+        .confirm-button:hover {
+            background: #103525;
+        }
 
-.cancel-button {
-    background: #B84242;
-}
+        .cancel-button {
+            background: #B84242;
+        }
 
-.cancel-button:hover {
-    background: #873030;
-}
+        .cancel-button:hover {
+            background: #873030;
+        }
 
-.status-pending {
-    color: #A66A12;
-}
+        .status-pending {
+            color: #A66A12;
+        }
 
-.status-confirmed {
-    color: #174B36;
-}
+        .status-confirmed {
+            color: #174B36;
+        }
 
-.status-cancelled {
-    color: #B84242;
-}
+        .status-cancelled {
+            color: #B84242;
+        }
 
 
-/* Edit Reservation Form */
+        /* Edit Reservation Form */
 
-.edit-form {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-    margin-top: 20px;
-}
+        .edit-form {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-top: 20px;
+        }
 
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
 
-.form-group label {
-    font-size: 14px;
-    font-weight: bold;
-    color: var(--text-dark);
-}
+        .form-group label {
+            font-size: 14px;
+            font-weight: bold;
+            color: var(--text-dark);
+        }
 
-.form-group input,
-.form-group textarea {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    font-family: Arial, sans-serif;
-    font-size: 14px;
-    background: #FFFFFF;
-    color: var(--text-dark);
-}
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            background: #FFFFFF;
+            color: var(--text-dark);
+        }
 
-.form-group input:focus,
-.form-group textarea:focus {
-    outline: none;
-    border-color: var(--forest-green);
-    box-shadow: 0 0 0 2px rgba(23, 75, 54, 0.10);
-}
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--forest-green);
+            box-shadow: 0 0 0 2px rgba(23, 75, 54, 0.10);
+        }
 
-.form-group textarea {
-    resize: vertical;
-}
+        .form-group textarea {
+            resize: vertical;
+        }
 
-.full-width {
-    grid-column: 1 / -1;
-}
+        .full-width {
+            grid-column: 1 / -1;
+        }
 
-.save-button {
-    background: var(--forest-green);
-    color: white;
-    border: none;
-    padding: 13px 22px;
-    border-radius: 6px;
-    font-weight: bold;
-    cursor: pointer;
-}
+        .save-button {
+            background: var(--forest-green);
+            color: white;
+            border: none;
+            padding: 13px 22px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
 
-.save-button:hover {
-    background: var(--deep-green);
-}
+        .save-button:hover {
+            background: var(--deep-green);
+        }
 
-/* Notification messages */
+        /* Notification messages */
 
-.alert {
-    padding: 14px 18px;
-    margin-bottom: 22px;
-    border-radius: 6px;
-    font-size: 14px;
-    font-weight: bold;
-}
+        .alert {
+            padding: 14px 18px;
+            margin-bottom: 22px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+        }
 
-.alert-success {
-    background: #EAF1EC;
-    color: #174B36;
-    border: 1px solid #174B36;
-}
+        .alert-success {
+            background: #EAF1EC;
+            color: #174B36;
+            border: 1px solid #174B36;
+        }
 
-.alert-error {
-    background: #FCEAEA;
-    color: #B84242;
-    border: 1px solid #B84242;
-}
+        .alert-error {
+            background: #FCEAEA;
+            color: #B84242;
+            border: 1px solid #B84242;
+        }
 
-@media (max-width: 600px) {
-    .edit-form {
-        grid-template-columns: 1fr;
-    }
+        @media (max-width: 600px) {
+            .edit-form {
+                grid-template-columns: 1fr;
+            }
 
-    .full-width {
-        grid-column: auto;
-    }
-}
-
+            .full-width {
+                grid-column: auto;
+            }
+        }
     </style>
 </head>
 
 <body>
 
-<div class="details-container">
+    <div class="details-container">
 
-    <?php if (!empty($_SESSION["flash_message"])): ?>
+        <?php if (!empty($_SESSION["flash_message"])): ?>
 
-        <div class="alert alert-<?= e($_SESSION["flash_type"]) ?>">
-            <?= e($_SESSION["flash_message"]) ?>
+            <div class="alert alert-<?= e($_SESSION["flash_type"]) ?>">
+                <?= e($_SESSION["flash_message"]) ?>
+            </div>
+
+            <?php
+            unset($_SESSION["flash_message"]);
+            unset($_SESSION["flash_type"]);
+            ?>
+
+        <?php endif; ?>
+
+        <div class="details-header">
+
+            <h2>Reservation Details</h2>
+
+            <a href="admin_dashboard.php#reservations"
+                class="back-button">
+                Back to Dashboard
+            </a>
+
         </div>
 
-        <?php
-        unset($_SESSION["flash_message"]);
-        unset($_SESSION["flash_type"]);
-        ?>
+        <div class="details-grid">
 
-    <?php endif; ?>
+            <div class="detail-item">
+                <label>Reservation ID</label>
+                <p><?= (int)$reservation["id"] ?></p>
+            </div>
 
-    <div class="details-header">
+            <div class="detail-item">
+                <label>Customer Name</label>
+                <p><?= e($reservation["customer_name"]) ?></p>
+            </div>
 
-        <h2>Reservation Details</h2>
+            <div class="detail-item">
+                <label>Phone Number</label>
+                <p><?= e($reservation["phone"]) ?></p>
+            </div>
 
-        <a href="admin_dashboard.php#reservations"
-           class="back-button">
-            Back to Dashboard
-        </a>
+            <div class="detail-item">
+                <label>Reservation Date</label>
+                <p><?= e($reservation["reservation_date"]) ?></p>
+            </div>
+
+            <div class="detail-item">
+                <label>Reservation Time</label>
+                <p><?= e($reservation["reservation_time"]) ?></p>
+            </div>
+
+            <div class="detail-item">
+                <label>Number of Guests</label>
+                <p><?= (int)$reservation["guests"] ?></p>
+            </div>
+
+            <div class="detail-item">
+                <label>Reservation Status</label>
+                <p><?= e($reservation["status"]) ?></p>
+            </div>
+
+            <div class="detail-item">
+                <label>Date Submitted</label>
+                <p><?= e($reservation["created_at"]) ?></p>
+            </div>
+
+            <div class="detail-item special-request">
+                <label>Special Requests</label>
+                <p>
+                    <?= $reservation["special_request"] !== ""
+                        ? nl2br(e($reservation["special_request"]))
+                        : "No special requests provided." ?>
+                </p>
+            </div>
+
+
+            <!-- Edit Reservation Section -->
+            <div class="detail-item special-request">
+
+                <h3>Edit Reservation</h3>
+
+                <form action="reservation_details.php?id=<?= (int)$reservation['id'] ?>"
+                    method="POST"
+                    class="edit-form">
+
+                    <input type="hidden"
+                        name="reservation_id"
+                        value="<?= (int)$reservation['id'] ?>">
+
+                    <input type="hidden"
+                        name="csrf_token"
+                        value="<?= e($_SESSION['csrf_token']) ?>">
+
+                    <div class="form-group">
+                        <label>Customer Name</label>
+
+                        <input type="text"
+                            name="customer_name"
+                            value="<?= e($reservation['customer_name']) ?>"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone Number</label>
+
+                        <input type="tel"
+                            name="phone"
+                            value="<?= e($reservation['phone']) ?>"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Reservation Date</label>
+
+                        <input type="date"
+                            name="reservation_date"
+                            value="<?= e($reservation['reservation_date']) ?>"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Reservation Time</label>
+
+                        <input type="time"
+                            name="reservation_time"
+                            value="<?= e(substr($reservation['reservation_time'], 0, 5)) ?>"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Number of Guests</label>
+
+                        <input type="number"
+                            name="guests"
+                            min="1"
+                            value="<?= (int)$reservation['guests'] ?>"
+                            required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Special Requests</label>
+
+                        <textarea name="special_request"
+                            rows="4"><?= e($reservation['special_request']) ?></textarea>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <button type="submit" class="save-button">
+                            Save Changes
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <div class="detail-item special-request">
+
+                <label>Reservation Management</label>
+
+                <?php if ($reservation["status"] === "Pending"): ?>
+
+                    <form action="update_reservations.php" method="POST"
+                        class="management-form">
+
+                        <input type="hidden" name="csrf_token"
+                            value="<?= e($_SESSION["csrf_token"]) ?>">
+
+                        <input type="hidden" name="reservation_id"
+                            value="<?= (int)$reservation["id"] ?>">
+
+                        <input type="hidden" name="redirect_to"
+                            value="details">
+
+                        <button type="submit" name="status"
+                            value="Confirmed" class="confirm-button">
+                            Confirm Reservation
+                        </button>
+
+                        <button type="submit" name="status"
+                            value="Cancelled" class="cancel-button">
+                            Cancel Reservation
+                        </button>
+
+                    </form>
+
+                <?php else: ?>
+
+                    <p class="status-<?= strtolower(e($reservation["status"])) ?>">
+                        <?= e($reservation["status"]) ?>
+                    </p>
+
+                <?php endif; ?>
+
+            </div>
+
+        </div>
 
     </div>
-
-    <div class="details-grid">
-
-        <div class="detail-item">
-            <label>Reservation ID</label>
-            <p><?= (int)$reservation["id"] ?></p>
-        </div>
-
-        <div class="detail-item">
-            <label>Customer Name</label>
-            <p><?= e($reservation["customer_name"]) ?></p>
-        </div>
-
-        <div class="detail-item">
-            <label>Phone Number</label>
-            <p><?= e($reservation["phone"]) ?></p>
-        </div>
-
-        <div class="detail-item">
-            <label>Reservation Date</label>
-            <p><?= e($reservation["reservation_date"]) ?></p>
-        </div>
-
-        <div class="detail-item">
-            <label>Reservation Time</label>
-            <p><?= e($reservation["reservation_time"]) ?></p>
-        </div>
-
-        <div class="detail-item">
-            <label>Number of Guests</label>
-            <p><?= (int)$reservation["guests"] ?></p>
-        </div>
-
-        <div class="detail-item">
-            <label>Reservation Status</label>
-            <p><?= e($reservation["status"]) ?></p>
-        </div>
-
-        <div class="detail-item">
-            <label>Date Submitted</label>
-            <p><?= e($reservation["created_at"]) ?></p>
-        </div>
-
-        <div class="detail-item special-request">
-            <label>Special Requests</label>
-            <p>
-                <?= $reservation["special_request"] !== ""
-                    ? nl2br(e($reservation["special_request"]))
-                    : "No special requests provided." ?>
-            </p>
-        </div>
-
-
-        <!-- Edit Reservation Section -->
-        <div class="detail-item special-request">
-
-            <h3>Edit Reservation</h3>
-
-            <form action="reservation_details.php?id=<?= (int)$reservation['id'] ?>"
-                  method="POST"
-                  class="edit-form">
-
-                <input type="hidden"
-                       name="reservation_id"
-                       value="<?= (int)$reservation['id'] ?>">
-
-                <input type="hidden"
-                       name="csrf_token"
-                       value="<?= e($_SESSION['csrf_token']) ?>">
-
-                <div class="form-group">
-                    <label>Customer Name</label>
-
-                    <input type="text"
-                           name="customer_name"
-                           value="<?= e($reservation['customer_name']) ?>"
-                           required>
-                </div>
-
-                <div class="form-group">
-                    <label>Phone Number</label>
-
-                    <input type="tel"
-                           name="phone"
-                           value="<?= e($reservation['phone']) ?>"
-                           required>
-                </div>
-
-                <div class="form-group">
-                    <label>Reservation Date</label>
-
-                    <input type="date"
-                           name="reservation_date"
-                           value="<?= e($reservation['reservation_date']) ?>"
-                           required>
-                </div>
-
-                <div class="form-group">
-                    <label>Reservation Time</label>
-
-                    <input type="time"
-                           name="reservation_time"
-                           value="<?= e(substr($reservation['reservation_time'], 0, 5)) ?>"
-                           required>
-                </div>
-
-                <div class="form-group">
-                    <label>Number of Guests</label>
-
-                    <input type="number"
-                           name="guests"
-                           min="1"
-                           value="<?= (int)$reservation['guests'] ?>"
-                           required>
-                </div>
-
-                <div class="form-group full-width">
-                    <label>Special Requests</label>
-
-                    <textarea name="special_request"
-                              rows="4"><?= e($reservation['special_request']) ?></textarea>
-                </div>
-
-                <div class="form-group full-width">
-                    <button type="submit" class="save-button">
-                        Save Changes
-                    </button>
-                </div>
-
-            </form>
-
-        </div>
-
-        
-        <div class="detail-item special-request">
-
-    <label>Reservation Management</label>
-
-    <?php if ($reservation["status"] === "Pending"): ?>
-
-        <form action="update_reservations.php" method="POST"
-      class="management-form">
-
-            <input type="hidden" name="csrf_token"
-                   value="<?= e($_SESSION["csrf_token"]) ?>">
-
-            <input type="hidden" name="reservation_id"
-                   value="<?= (int)$reservation["id"] ?>">
-
-            <input type="hidden" name="redirect_to"
-                   value="details">
-
-            <button type="submit" name="status"
-        value="Confirmed" class="confirm-button">
-    Confirm Reservation
-</button>
-
-<button type="submit" name="status"
-        value="Cancelled" class="cancel-button">
-    Cancel Reservation
-</button>
-
-        </form>
-
-    <?php else: ?>
-
-        <p class="status-<?= strtolower(e($reservation["status"])) ?>">
-    <?= e($reservation["status"]) ?>
-</p>
-
-    <?php endif; ?>
-
-</div>
-
-    </div>
-
-</div>
 
 </body>
+
 </html>

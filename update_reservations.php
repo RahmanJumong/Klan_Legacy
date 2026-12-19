@@ -67,11 +67,9 @@ $stmt->execute([
 if (($_POST["redirect_to"] ?? "") === "details") {
 
     header("Location: reservation_details.php?id=" . $reservationId);
-
 } else {
 
     header("Location: admin_dashboard.php");
-
 }
 
 exit;

@@ -1,7 +1,7 @@
 const f = document.querySelector('#checkout'), el = f.elements, money = n => 'UGX ' + n.toLocaleString('en');
 const rest = JSON.parse(f.dataset.rest), bands = JSON.parse(f.dataset.bands);
 let cart = [], map, pin;
-try { cart = JSON.parse(el.cart.value || '[]'); } catch {}
+try { cart = JSON.parse(el.cart.value || '[]'); } catch { }
 function draw() {
   document.querySelector('#cart').replaceChildren(...cart.map((l, i) => {
     const li = document.createElement('li'), b = document.createElement('button');
@@ -35,10 +35,12 @@ document.querySelector('#gps').onclick = () => navigator.geolocation.getCurrentP
 document.querySelectorAll('[data-dish]').forEach(box => box.querySelector('button').onclick = () => {
   const chosen = [...box.querySelectorAll('option:checked, input:checked')];
   const names = chosen.map(c => c.dataset.name).join(', ');
-  cart.push({ d: +box.dataset.dish, o: chosen.map(c => +c.value),
+  cart.push({
+    d: +box.dataset.dish, o: chosen.map(c => +c.value),
     q: Math.max(1, Math.min(20, Math.floor(+box.querySelector('.qty').value) || 1)),
     unit: chosen.reduce((s, c) => s + +c.dataset.price, +box.dataset.price),
-    label: box.dataset.name + (names ? ` (${names})` : '') });
+    label: box.dataset.name + (names ? ` (${names})` : '')
+  });
   draw();
 });
 el['type'].onchange = () => { draw(); map?.invalidateSize(); };

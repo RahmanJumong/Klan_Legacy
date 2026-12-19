@@ -4,7 +4,7 @@ const count = () => fetch('count.php').then(r => r.json());
 if (w) {
   const b = document.createElement('button'); b.className = 'btn line'; b.textContent = 'Turn on alert sound';
   b.onclick = () => { ac = new AudioContext(); beep(); b.remove(); }; document.querySelector('main').prepend(b);
-  count().then(j => last = j[w]).catch(() => {});
+  count().then(j => last = j[w]).catch(() => { });
   setInterval(async () => {
     try {
       const n = (await count())[w];
@@ -14,6 +14,6 @@ if (w) {
         document.querySelector('#live').replaceWith(d.querySelector('#live'));
       }
       last = n;
-    } catch {}
+    } catch { }
   }, 15000);
 }
