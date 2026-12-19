@@ -13,7 +13,7 @@ function draw() {
   const delivery = el['type'].value === 'delivery';
   document.querySelector('#delivery').hidden = !delivery;
   if (delivery && el.lat.value && map) {
-    const km = 1.3 * map.distance(rest, [+el.lat.value, +el.lng.value]) / 1000, band = bands.find(b => km <= b[0]);
+    const km = Math.round(13 * map.distance(rest, [+el.lat.value, +el.lng.value]) / 1000) / 10, band = bands.find(b => km <= b[0]);
     if (band) { total += band[1]; note = ` including delivery ${money(band[1])}`; } else note = '. Too far for delivery, choose pickup';
   }
   document.querySelector('#total').textContent = cart.length ? `Total ${money(total)}${note}` : 'No food added yet.';

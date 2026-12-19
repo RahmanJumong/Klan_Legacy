@@ -1,0 +1,4 @@
+main{max-width:70rem;margin:auto;padding:1.5rem 5vw}.order{background:#fff;border:2px solid var(--color-muted);border-radius:.6rem;padding:1rem;margin:1rem 0}
+.order h3{margin-bottom:.3rem}.order.Placed{border-color:var(--color-accent-strong)}.order.Cancelled{opacity:.7}
+.order form,.rowform .btn{display:inline-flex;flex-wrap:wrap;gap:.4rem;margin:.3rem .4rem 0 0}.order .btn,.rowform .btn{padding:.5rem 1rem;margin:0}
+.warn{background:var(--color-muted);padding:.6rem;border-radius:.4rem}.rowform{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0;align-items:center}.rowform input:not([type=checkbox]){width:auto;flex:1 1 9rem}

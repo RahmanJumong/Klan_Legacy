@@ -1,6 +1,7 @@
 <?php require 'includes/site.php'; require 'db.php'; $title='Order';
 $set = $pdo->query('SELECT k,v FROM settings')->fetchAll(PDO::FETCH_KEY_PAIR);
-$open = $set['ordering_paused']!=='1' && date('H:i')>='08:00' && date('H:i')<='21:15';
+$staff = in_array($_SESSION['staff']['role'] ?? '', ['owner','cashier'], true);
+$open = $staff || ($set['ordering_paused']!=='1' && date('H:i')>='08:00' && date('H:i')<='21:15');
 $dishes = $pdo->query('SELECT * FROM dishes WHERE sold_out=0 ORDER BY sort')->fetchAll(PDO::FETCH_UNIQUE|PDO::FETCH_ASSOC);
 $opts=[]; foreach ($pdo->query('SELECT * FROM dish_options ORDER BY id') as $o) $opts[$o['dish_id']][$o['id']]=$o;
 $bands = array_map(fn($b)=>array_map('floatval',explode(':',$b)), explode(',',$set['delivery_bands']));
@@ -36,16 +37,16 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
     }
     if (!$err) {
         $t=bin2hex(random_bytes(16)); $pdo->beginTransaction();
-        $pdo->prepare('INSERT INTO orders (token,customer_name,phone,type,payment,lat,lng,landmark,km,fee,total) VALUES (?,?,?,?,?,?,?,?,?,?,?)')
-            ->execute([$t,mb_substr($v['name'],0,100),$v['phone'],$v['type'],$v['payment'],$lat,$lng,mb_substr($v['landmark'],0,255),$km,$fee,$sub+$fee]);
+        $pdo->prepare('INSERT INTO orders (token,customer_name,phone,type,payment,lat,lng,landmark,km,fee,total,status) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)')
+            ->execute([$t,mb_substr($v['name'],0,100),$v['phone'],$v['type'],$v['payment'],$lat,$lng,mb_substr($v['landmark'],0,255),$km,$fee,$sub+$fee,$staff?'Confirmed':'Placed']);
         $oid=$pdo->lastInsertId(); $s=$pdo->prepare('INSERT INTO order_items (order_id,dish_id,name,details,qty,unit_price) VALUES (?,?,?,?,?,?)');
         foreach ($items as $i) $s->execute([$oid,...$i]);
-        $pdo->commit(); header("Location: track.php?t=$t"); exit;
+        $pdo->commit(); header("Location: ".($staff?"staff/orders.php":"track.php?t=$t")); exit;
     }
 }
 require 'includes/header.php'; ?>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<section class="text"><h1>Order food</h1>
+<section class="text"><h1><?= $staff ? 'Phone or WhatsApp order' : 'Order food' ?></h1>
 <?php if (!$open): ?><p class="note">Online ordering is closed. We take orders from 8:00 am to 9:15 pm.</p><?php endif ?>
 <?php if ($err): ?><p class="note bad" role="alert"><?= e($err) ?></p><?php endif ?>
 <?php foreach ($dishes as $id=>$d): ?><div class="dish" data-dish="<?= $id ?>" data-name="<?= e($d['name']) ?>" data-price="<?= $d['price'] ?>">
