@@ -1,8 +1,9 @@
 <?php require 'auth.php'; need(['owner','cashier']);
 if (post_ok()) { $id=(int)$_POST['id']; $q=fn($sql,$p)=>$pdo->prepare($sql)->execute($p); $rd=(int)($_POST['rider']??0); $why=mb_substr(trim((string)($_POST['reason']??'')),0,255);
     match ($_POST['act']??'') {
-        'confirm'=>$q("UPDATE orders SET status='Confirmed' WHERE id=? AND status='Placed'",[$id]),
-        'cancel'=>$why!=='' ? $q("UPDATE orders SET status='Cancelled',cancel_reason=? WHERE id=? AND status IN ('Placed','Confirmed','Preparing','Ready')",[$why,$id]) : null,
+        'confirm'=>(function() use ($pdo,$id) { $s=$pdo->prepare("UPDATE orders SET status='Confirmed' WHERE id=? AND status='Placed'"); $s->execute([$id]); if ($s->rowCount()) stock($id,-1); })(),
+        'cancel'=>$why!=='' ? (function() use ($pdo,$id,$why) { $p=$pdo->prepare('SELECT status FROM orders WHERE id=?'); $p->execute([$id]); $was=$p->fetchColumn();
+            $s=$pdo->prepare("UPDATE orders SET status='Cancelled',cancel_reason=? WHERE id=? AND status IN ('Placed','Confirmed','Preparing','Ready')"); $s->execute([$why,$id]); if ($s->rowCount() && $was!=='Placed') stock($id,1); })() : null,
         'send'=>$q("UPDATE orders SET status='Out for delivery',rider_id=? WHERE id=? AND status='Ready' AND type='delivery' AND EXISTS (SELECT 1 FROM admin_users WHERE id=? AND role='rider')",[$rd,$id,$rd]),
         'collected'=>$q("UPDATE orders SET status='Collected',cash_collected=IF(payment='cash',total,NULL),cash_received_at=IF(payment='cash',NOW(),NULL) WHERE id=? AND status='Ready' AND type='pickup'",[$id]),
         'handed'=>$q("UPDATE orders SET cash_received_at=NOW() WHERE id=? AND cash_collected IS NOT NULL AND cash_received_at IS NULL",[$id]),
