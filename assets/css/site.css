@@ -22,3 +22,5 @@ footer{margin-top:3rem;padding:2rem 5vw;background:var(--color-muted)}footer p{m
 [hidden]{display:none!important}#map{height:18rem;border-radius:.6rem;z-index:0}.dish{padding:1rem 0;border-bottom:2px solid var(--color-muted)}
 .choices{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:.5rem}.choices select{width:auto}.choices .btn{margin:0}.choices .qty{width:5rem}
 .pick{display:flex;align-items:center}.pick input{width:auto}.btn:disabled{opacity:.5}
+.board li:has(.dishpic){display:flex;gap:1rem;align-items:flex-start}.dishpic{width:6.5rem;height:6.5rem;object-fit:cover;border-radius:.6rem;flex:none}.dishtxt{flex:1;min-width:0}
+.dish{overflow:auto}.dish .dishpic{float:right;width:5rem;height:5rem;margin-left:1rem}
