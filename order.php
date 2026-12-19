@@ -50,7 +50,7 @@ require 'includes/header.php'; ?>
 <?php if (!$open): ?><p class="note">Online ordering is closed. We take orders from 8:00 am to 9:15 pm.</p><?php endif ?>
 <?php if ($err): ?><p class="note bad" role="alert"><?= e($err) ?></p><?php endif ?>
 <?php foreach ($dishes as $id=>$d): ?><div class="dish" data-dish="<?= $id ?>" data-name="<?= e($d['name']) ?>" data-price="<?= $d['price'] ?>">
-<h3><?= e($d['name']) ?>, <?= ugx($d['price']) ?></h3><div class="choices">
+<?php if ($d['image']): ?><img class="dishpic" src="assets/images/dishes/<?= e($d['image']) ?>" alt="<?= e($d['name']) ?>" loading="lazy"><?php endif ?><h3><?= e($d['name']) ?>, <?= ugx($d['price']) ?></h3><div class="choices">
 <?php foreach (['size'=>'Size','side'=>'Side','extra'=>''] as $kind=>$label): $list=array_filter($opts[$id]??[],fn($o)=>$o['kind']===$kind); if(!$list) continue;
 if ($kind!=='extra'): ?><select aria-label="<?= $label ?>"><?php foreach ($list as $o): ?><option value="<?= $o['id'] ?>" data-price="<?= $o['price'] ?>" data-name="<?= e($o['name']) ?>"><?= e($o['name']) ?></option><?php endforeach ?></select>
 <?php else: foreach ($list as $o): ?><label class="pick"><input type="checkbox" value="<?= $o['id'] ?>" data-price="<?= $o['price'] ?>" data-name="<?= e($o['name']) ?>"><?= e($o['name']) ?> +<?= number_format($o['price']) ?></label><?php endforeach; endif; endforeach ?>
