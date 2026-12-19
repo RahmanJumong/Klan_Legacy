@@ -2,7 +2,7 @@
 $set = $pdo->query('SELECT k,v FROM settings')->fetchAll(PDO::FETCH_KEY_PAIR);
 $staff = in_array($_SESSION['staff']['role'] ?? '', ['owner','cashier'], true);
 $open = $staff || ($set['ordering_paused']!=='1' && date('H:i')>='08:00' && date('H:i')<='21:15');
-$dishes = $pdo->query('SELECT * FROM dishes WHERE sold_out=0 ORDER BY sort')->fetchAll(PDO::FETCH_UNIQUE|PDO::FETCH_ASSOC);
+$dishes = $pdo->query('SELECT * FROM dishes WHERE sold_out=0 AND (stock IS NULL OR stock>0) ORDER BY sort')->fetchAll(PDO::FETCH_UNIQUE|PDO::FETCH_ASSOC);
 $opts=[]; foreach ($pdo->query('SELECT * FROM dish_options ORDER BY id') as $o) $opts[$o['dish_id']][$o['id']]=$o;
 $bands = array_map(fn($b)=>array_map('floatval',explode(':',$b)), explode(',',$set['delivery_bands']));
 $v = array_fill_keys(['name','phone','type','payment','landmark','lat','lng','cart'],''); $err='';
@@ -11,7 +11,7 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
     $items=[]; $sub=0; $cart=json_decode($v['cart'],true);
     foreach (is_array($cart)?array_slice($cart,0,30):[] as $l) {
         $id=(int)($l['d']??0); $q=(int)($l['q']??0);
-        if (!isset($dishes[$id]) || $q<1 || $q>20) { $err='A dish is no longer available. Remove it and add your food again.'; break; }
+        if (!isset($dishes[$id]) || $q<1 || $q>20 || ($dishes[$id]['stock']!==null && $q>$dishes[$id]['stock'])) { $err='A dish is no longer available in that amount. Remove it and add your food again.'; break; }
         $unit=$dishes[$id]['price']; $names=[]; $n=['size'=>0,'side'=>0,'extra'=>0];
         foreach (array_unique(array_map('intval',(array)($l['o']??[]))) as $oid)
             if ($o=$opts[$id][$oid]??null) { $unit+=$o['price']; $names[]=$o['name']; $n[$o['kind']]++; }
@@ -41,7 +41,7 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
             ->execute([$t,mb_substr($v['name'],0,100),$v['phone'],$v['type'],$v['payment'],$lat,$lng,mb_substr($v['landmark'],0,255),$km,$fee,$sub+$fee,$staff?'Confirmed':'Placed']);
         $oid=$pdo->lastInsertId(); $s=$pdo->prepare('INSERT INTO order_items (order_id,dish_id,name,details,qty,unit_price) VALUES (?,?,?,?,?,?)');
         foreach ($items as $i) $s->execute([$oid,...$i]);
-        $pdo->commit(); header("Location: ".($staff?"staff/orders.php":"track.php?t=$t")); exit;
+        $pdo->commit(); if ($staff) stock($oid,-1); header("Location: ".($staff?"staff/orders.php":"track.php?t=$t")); exit;
     }
 }
 require 'includes/header.php'; ?>
