@@ -1,5 +1,5 @@
 <?php require 'includes/site.php'; require 'db.php'; $title='Food in Masaka';
-$top = $pdo->query('SELECT name,description,price FROM dishes WHERE sold_out=0 ORDER BY sort LIMIT 3')->fetchAll();
+$top = $pdo->query('SELECT name,description,price FROM dishes WHERE sold_out=0 AND (stock IS NULL OR stock>0) ORDER BY sort LIMIT 3')->fetchAll();
 require 'includes/header.php'; ?>
 <section class="hero"><div><h1>Fried tilapia, hot chips and fresh kachumbari</h1>
 <p>Come and eat with us in Masaka, any day from morning to night.</p>
