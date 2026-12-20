@@ -31,6 +31,7 @@ if (ini_get("session.use_cookies")) {
             "samesite" => "Lax"
         ]
     );
+
 }
 
 // Destroy the session.
@@ -39,3 +40,4 @@ session_destroy();
 // Return to login page.
 header("Location: admin_login.php");
 exit;
+

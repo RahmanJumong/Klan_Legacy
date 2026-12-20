@@ -1,10 +1,3 @@
-</main>
-<footer>
-    <p><strong>Klan Legacy</strong>, Masaka, Uganda</p>
-    <p>Open daily, 8:00 am to 10:00 pm</p>
-    <p><a href="tel:+256753112553"><?= PHONE ?></a></p>
-    <p><a href="<?= WHATSAPP ?>">Chat on WhatsApp</a></p>
-</footer>
-</body>
-
-</html>
+</main><footer><p><strong>Klan Legacy</strong>, <?= e(S('address')) ?></p><p>Open daily, <?= hm(S('open_time')) ?> to <?= hm(S('close_time')) ?></p>
+<p><a href="tel:<?= e(preg_replace('/[^+\d]/','',PHONE)) ?>"><?= e(PHONE) ?></a></p>
+<p><a href="<?= WHATSAPP ?>">Chat on WhatsApp</a> · <a href="privacy.php">Privacy</a> · <a href="terms.php">Terms</a></p></footer></body></html>

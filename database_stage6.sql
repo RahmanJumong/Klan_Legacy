@@ -1,0 +1,1 @@
+ALTER TABLE settings MODIFY v TEXT NOT NULL;
