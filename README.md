@@ -123,7 +123,6 @@ The map uses Leaflet from cdnjs and OpenStreetMap tiles, and the public pages us
 
 ## Known limitations
 
-- **Logging out can fail on some servers.** `admin_logout.php` starts with a blank line, so when PHP's `output_buffering` is off, the user stays logged in. Removing that line fixes it. `update_reservations.php` has the same blank line.
 - **MoMo payments are checked by hand.** The site stores the transaction ID but does not verify it, so check that the money arrived before confirming an order.
 - **Some of the original requirements are not built.** `Restaurant app requirements.docx` also describes dine-in orders, a waiter role, in-app mobile money, an "Arrived" status and sending orders after a lost connection.
 - There are no automated tests.
